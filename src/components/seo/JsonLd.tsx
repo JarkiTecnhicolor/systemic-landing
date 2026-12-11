@@ -25,7 +25,11 @@ export function OrganizationJsonLd() {
   );
 }
 
-export function SoftwareApplicationJsonLd({ locale }: { locale: string }) {
+// offers: the tariff constructor's packages, once it is published.
+export function SoftwareApplicationJsonLd({ locale, offers }: {
+  locale: string;
+  offers?: { low: number; high: number; currency: string; count: number };
+}) {
   const isUk = locale === 'uk';
   const data = {
     '@context': 'https://schema.org',
@@ -34,13 +38,21 @@ export function SoftwareApplicationJsonLd({ locale }: { locale: string }) {
     url: APP_URL,
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
-    offers: {
-      '@type': 'AggregateOffer',
-      lowPrice: '0',
-      highPrice: '1799',
-      priceCurrency: 'UAH',
-      offerCount: 3,
-    },
+    offers: offers
+      ? {
+        '@type': 'AggregateOffer',
+        lowPrice: String(offers.low),
+        highPrice: String(offers.high),
+        priceCurrency: offers.currency,
+        offerCount: offers.count,
+      }
+      : {
+        '@type': 'AggregateOffer',
+        lowPrice: '0',
+        highPrice: '1799',
+        priceCurrency: 'UAH',
+        offerCount: 3,
+      },
     description: isUk
       ? 'CRM-система для малого та середнього бізнесу. Клієнти, записи, продажі, склад, фінанси та комунікації — все в одній системі.'
       : 'CRM for small and medium business. Clients, appointments, sales, inventory, finances & communications — all in one system.',

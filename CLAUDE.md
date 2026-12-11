@@ -20,6 +20,7 @@
 - Font: Inter
 
 ## Rules
-- Static site — no API calls, no database
+- No database, no client-side API calls. One exception (owner, 11.12.2026): the tariff catalog is read on the server from the CRM's public endpoint `GET {APP_URL}/api/public/tariffs?lang=uk|en` (`src/lib/tariffs.ts`, cached 2 min, 5 s timeout). If it fails, the pages fall back to the old plan cards — never break a page because the CRM is down.
+- Tariff constructor: `/pricing` shows `TariffCalculator` when the catalog is published in the admin panel, or with `?preview=1` before that; the home page shows `TariffTeaser` once published. Catalog texts (packages, modules, spheres) come from the CRM in uk or en (other languages get en); texts around them live in messages → `tariffs`. The sphere chosen here goes to registration as `niche` (the CRM shows the same sphere cards there).
 - All text content lives in messages/*.json, not hardcoded
 - All 6 languages must stay in sync

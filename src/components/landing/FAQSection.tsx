@@ -2,12 +2,14 @@ import { useTranslations } from 'next-intl';
 import Accordion from '../ui/Accordion';
 import AnimateOnScroll from '../ui/AnimateOnScroll';
 
-export default function FAQSection() {
+// tariffs: the tariff constructor is on the site, so the answer about
+// integrations no longer says every plan has them all.
+export default function FAQSection({ tariffs = false }: { tariffs?: boolean }) {
   const t = useTranslations('faq');
 
   const items = [0, 1, 2, 3, 4, 5].map((i) => ({
     question: t(`items.${i}.question`),
-    answer: t(`items.${i}.answer`),
+    answer: t(tariffs && i === 2 ? 'items.2.answerTariffs' : `items.${i}.answer`),
   }));
 
   return (
