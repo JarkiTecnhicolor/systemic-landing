@@ -65,7 +65,7 @@ export default async function PricingPage({ params, searchParams }: {
         ]}
       />
       <FAQPageJsonLd items={faqItems} />
-      <Header />
+      <Header solid />
       <main className="pt-16">
         {calculator
           ? <TariffCalculator catalog={calculator} preview={preview} />

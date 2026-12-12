@@ -7,7 +7,12 @@ import LocaleSwitcher from './LocaleSwitcher';
 import MobileMenu from './MobileMenu';
 import { APP_URL, REGISTER_URL } from '../../lib/constants';
 
-export default function Header() {
+/**
+ * `solid` — for pages without the dark hero (pricing, legal): the header is
+ * white with dark text from the top, and the menu leads back to the home
+ * page's sections and to /pricing (their anchors are not on these pages).
+ */
+export default function Header({ solid = false }: { solid?: boolean }) {
   const t = useTranslations('nav');
   const locale = useLocale();
   const [scrolled, setScrolled] = useState(false);
@@ -27,23 +32,32 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { label: t('features'), href: '#features' },
-    { label: t('pricing'), href: '#pricing' },
-    { label: t('faq'), href: '#faq' },
-  ];
+  // A light page under the header: dark text from the start.
+  const light = solid || scrolled;
+  const home = `/${locale}`;
+  const navLinks = solid
+    ? [
+      { label: t('features'), href: `${home}#features` },
+      { label: t('pricing'), href: `${home}/pricing` },
+      { label: t('faq'), href: `${home}#faq` },
+    ]
+    : [
+      { label: t('features'), href: '#features' },
+      { label: t('pricing'), href: '#pricing' },
+      { label: t('faq'), href: '#faq' },
+    ];
 
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${scrolled ? 'bg-white shadow-sm' : 'bg-transparent'}`}>
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${light ? 'bg-white shadow-sm' : 'bg-transparent'}`}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
-            <a href="#" className="flex items-center gap-2">
+            <a href={solid ? home : '#'} className="flex items-center gap-2">
               <img src="/images/logo.png" alt="Systemic" className="h-8 w-8 rounded-lg" />
               <img
                 src="/images/logo-text.png"
                 alt="Systemic"
-                className={`h-5 transition-all ${scrolled ? 'brightness-0' : 'brightness-0 invert'}`}
+                className={`h-5 transition-all ${light ? 'brightness-0' : 'brightness-0 invert'}`}
               />
             </a>
 
@@ -52,7 +66,7 @@ export default function Header() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-accent ${scrolled ? 'text-text-secondary' : 'text-white/80 hover:text-white'}`}
+                  className={`text-sm font-medium transition-colors hover:text-accent ${light ? 'text-text-secondary' : 'text-white/80 hover:text-white'}`}
                 >
                   {link.label}
                 </a>
@@ -60,10 +74,10 @@ export default function Header() {
             </nav>
 
             <div className="hidden md:flex items-center gap-4">
-              <LocaleSwitcher scrolled={scrolled} />
+              <LocaleSwitcher scrolled={light} />
               <a
                 href={APP_URL}
-                className={`text-sm font-medium transition-colors ${scrolled ? 'text-text-secondary hover:text-primary' : 'text-white/80 hover:text-white'}`}
+                className={`text-sm font-medium transition-colors ${light ? 'text-text-secondary hover:text-primary' : 'text-white/80 hover:text-white'}`}
               >
                 {t('login')}
               </a>
@@ -75,7 +89,7 @@ export default function Header() {
             <button
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
-              className={`md:hidden p-2 cursor-pointer ${scrolled ? 'text-text-primary' : 'text-white'}`}
+              className={`md:hidden p-2 cursor-pointer ${light ? 'text-text-primary' : 'text-white'}`}
               style={{ WebkitTapHighlightColor: 'transparent', touchAction: 'manipulation' }}
             >
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">

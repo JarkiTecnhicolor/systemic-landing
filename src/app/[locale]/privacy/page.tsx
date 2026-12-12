@@ -36,7 +36,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           { name: privacyLabel[locale] ?? 'Privacy Policy', url: `${SITE_URL}/${locale}/privacy` },
         ]}
       />
-      <Header />
+      <Header solid />
       <main className="pt-16">
         <LegalPage contentKey="privacy" />
       </main>

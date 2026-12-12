@@ -36,7 +36,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
           { name: termsLabel[locale] ?? 'Terms of Service', url: `${SITE_URL}/${locale}/terms` },
         ]}
       />
-      <Header />
+      <Header solid />
       <main className="pt-16">
         <LegalPage contentKey="terms" />
       </main>

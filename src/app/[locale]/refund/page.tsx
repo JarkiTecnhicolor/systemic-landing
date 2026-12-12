@@ -36,7 +36,7 @@ export default async function RefundPage({ params }: { params: Promise<{ locale:
           { name: refundLabel[locale] ?? 'Refund & Exchange', url: `${SITE_URL}/${locale}/refund` },
         ]}
       />
-      <Header />
+      <Header solid />
       <main className="pt-16">
         <LegalPage contentKey="refund" />
       </main>
